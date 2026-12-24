@@ -14,6 +14,8 @@ const HomeView: React.FC<HomeViewProps> = ({
   urlaubsgeld,
   profitSharing,
   christmasBonus,
+  oneTimePayment,
+  tZugBInFebruary,
   taxYear,
   churchTaxYear,
   solidarityTaxYear,
@@ -95,12 +97,12 @@ const HomeView: React.FC<HomeViewProps> = ({
           title={t("homeView_gross_salary_overview")}
           hint={t("homeView_profit_sharing_hint")}
           january={salaryWithBonus}
-          february={salaryWithBonus + transformationsGeld}
-          march={salaryWithBonus}
+          february={salaryWithBonus + (tZugBInFebruary ? tZugB : transformationsGeld)}
+          march={salaryWithBonus + oneTimePayment}
           april={salaryWithBonus + profitSharing}
           may={salaryWithBonus}
           june={salaryWithBonus + urlaubsgeld}
-          july={salaryWithBonus + tZugA + tZugB}
+          july={salaryWithBonus + tZugA + (tZugBInFebruary ? transformationsGeld : tZugB)}
           august={salaryWithBonus}
           september={salaryWithBonus}
           october={salaryWithBonus}

@@ -37,7 +37,8 @@ export const HelpTextBonusContainer: React.FC<HelpTextBonusContainerProps> = ({ 
             <p>Diese zusätzlichen Zahlungen, auch bekannt als tarifliche Zusatzvergütungen, werden ebenfalls als prozentuale Boni berechnet. T-Zug A basierend auf ihr individuelles Monatsentgelt und T-Zug B basierend auf das Eckentgelts in ihrer Region.</p>
             <ul>
                 <li>T-Zug A Prozentsatz: 27,5%</li>
-                <li>T-Zug B Prozentsatz: 18,5%</li>
+                <li>T-Zug B Prozentsatz: 26,5% ab dem Tabellenjahr 2026 (davor 18,5%)</li>
+                <li>Ab dem Tabellenjahr 2026 wird T-Zug B im Februar und das Transformationsgeld im Juli dargestellt.</li>
             </ul>
 
             <h3>5. Urlaubsgeld</h3>
@@ -46,6 +47,9 @@ export const HelpTextBonusContainer: React.FC<HelpTextBonusContainerProps> = ({ 
                 <li>Prozentsatz: 69%</li>
                 <li>Beispiel: Bei einem Gehalt von 3.000 EUR ergibt sich ein Urlaubsgeld von 2.070 EUR.</li>
             </ul>
+
+            <h3>Einmalzahlung 2027</h3>
+            <p>Der Tarifabschluss vom November 2026 sieht für März 2027 eine Einmalzahlung von mindestens 150 EUR vor (bei Teilzeit anteilig). Je nach Nettoumsatzrendite des Unternehmens sind es 300 oder 450 EUR. Die App rechnet mit dem Mindestbetrag.</p>
 
             <h3>6. Gesamte Sonderzahlungen</h3>
             <p>Das Jahresgehalt mit allen Sonderzahlungen wird durch Addition des Grundgehalts, des Leistungsentgelds sowie der oben genannten Sonderzahlungen berechnet. Diese werden dann auf das Jahr verteilt:</p>

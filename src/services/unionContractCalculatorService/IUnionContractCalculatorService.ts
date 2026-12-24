@@ -11,6 +11,8 @@ export interface IUnionContractCalculatorService {
   calculateTransformationsGeld: () => number;
   calculateTZugA: () => number;
   calculateTZugB: () => number;
+  calculateEinmalzahlung: () => number;
+  usesNewZusatzgeldRules: (year: string) => boolean;
   calculateUrlaubsgeld: () => number;
   calculateSalaryForGroup: (region: string, year: string, salaryGroup: string) => number;
   calculateProfitSharing: () => number;

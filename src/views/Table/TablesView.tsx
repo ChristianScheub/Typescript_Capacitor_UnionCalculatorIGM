@@ -22,6 +22,7 @@ const TablesView: React.FC<TablesViewProps> = ({
     urlaubsgeld,
     profitSharing,
     christmasBonus,
+    oneTimePayment,
     salaryWithAllBonus,
     taxYear,
     churchTaxYear,
@@ -79,6 +80,7 @@ const TablesView: React.FC<TablesViewProps> = ({
                     vacationBonus={urlaubsgeld}
                     profitSharing={profitSharing}
                     christmasBonus={christmasBonus}
+                    oneTimePayment={oneTimePayment}
                     salaryWithAllBonus={salaryWithAllBonus}
                 />
                 <br />

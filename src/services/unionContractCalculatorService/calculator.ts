@@ -3,6 +3,10 @@ import Logger from "../logger/logger";
 import {
   tZugAProzent,
   tZugBProzent,
+  tZugBProzentAb2026,
+  neueZusatzgeldRegelnAbJahr,
+  einmalzahlungMindestbetrag,
+  tarifWochenstunden,
   transformationsGeldProzent,
   urlaubsgeldProzent
 } from "./unionContractConfig";
@@ -75,7 +79,8 @@ export const calculateSalaryWithAllBonus = (): number => {
     const profitSharing = calculateProfitSharing();
     const tZugB = calculateTZugB();
     const urlaubsgeld = calculateUrlaubsgeld();
-    totalSalary += christmasBonus + transformationsGeld + tZugA + profitSharing + tZugB + urlaubsgeld
+    const einmalzahlung = calculateEinmalzahlung();
+    totalSalary += christmasBonus + transformationsGeld + tZugA + profitSharing + tZugB + urlaubsgeld + einmalzahlung
 
     return parseFloat(totalSalary.toFixed(2));
   }
@@ -109,9 +114,23 @@ export const calculateProfitSharing = (): number => {
   return calculateBonus(profitSharingP.toString(), salaryWithBonus);
 };
 
+export const usesNewZusatzgeldRules = (year: string): boolean =>
+  Number(year) >= neueZusatzgeldRegelnAbJahr;
+
 export const calculateTZugB = (): number => {
   const salary = unionContractCalculatorService.getBasicWage();
-  return calculateBonus(tZugBProzent.toString(), salary);
+  const year = store.getState().unionContract.selectedYear;
+  const percentage = usesNewZusatzgeldRules(year) ? tZugBProzentAb2026 : tZugBProzent;
+  return calculateBonus(percentage.toString(), salary);
+};
+
+export const calculateEinmalzahlung = (): number => {
+  const state = store.getState();
+  const amount = einmalzahlungMindestbetrag[state.unionContract.selectedYear];
+  if (!amount || !state.salary.salary) return 0;
+
+  const hours = Math.min(state.unionContract.workingHours ?? 0, tarifWochenstunden);
+  return Number((amount * hours / tarifWochenstunden).toFixed(2));
 };
 
 export const calculateUrlaubsgeld = (): number => {

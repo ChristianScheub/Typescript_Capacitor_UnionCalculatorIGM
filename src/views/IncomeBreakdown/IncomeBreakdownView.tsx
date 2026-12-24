@@ -23,6 +23,7 @@ const IncomeBreakdown: React.FC<IncomeBreakdownProps> = ({
   tZugB,
   transformationsGeld,
   profitSharing,
+  oneTimePayment,
   salaryWithAllBonus,
 }) => {
   const { t } = useTranslation();
@@ -35,7 +36,8 @@ const IncomeBreakdown: React.FC<IncomeBreakdownProps> = ({
     tZugA,
     tZugB,
     transformationsGeld,
-    profitSharing
+    profitSharing,
+    oneTimePayment
   ].some(hasValue);  
 
   return (
@@ -95,6 +97,13 @@ const IncomeBreakdown: React.FC<IncomeBreakdownProps> = ({
         <div style={styles.item}>
           <span style={styles.textLeft}>{t("incomeBreakdown_ProfitSharing")}:</span>
           <span style={styles.textRight}>{profitSharing.toFixed(2)} €</span>
+        </div>
+      )}
+
+      {oneTimePayment !== undefined && oneTimePayment !== 0 && (
+        <div style={styles.item}>
+          <span style={styles.textLeft}>{t("incomeBreakdown_OneTimePayment")}:</span>
+          <span style={styles.textRight}>{oneTimePayment.toFixed(2)} €</span>
         </div>
       )}
 

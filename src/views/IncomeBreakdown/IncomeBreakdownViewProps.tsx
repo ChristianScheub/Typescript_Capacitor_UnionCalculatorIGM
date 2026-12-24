@@ -13,6 +13,7 @@ export interface IncomeBreakdownProps {
   careInsurance: number;
   calcultedSalaryAfterSocialSecurity: number;
   christmasBonus?: number;
+  oneTimePayment?: number;
   vacationBonus?: number;
   tZugA?: number;
   tZugB?: number;

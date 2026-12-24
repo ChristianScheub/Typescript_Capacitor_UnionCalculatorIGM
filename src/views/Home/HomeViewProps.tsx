@@ -6,6 +6,9 @@ export interface HomeViewProps {
   urlaubsgeld: number;
   profitSharing: number;
   christmasBonus: number;
+  oneTimePayment: number;
+  /** from table year 2026 on T-ZUG B is paid in February and Transformationsgeld in July */
+  tZugBInFebruary: boolean;
   taxYear: number;
   solidarityTaxYear: number;
   churchTaxYear: number;

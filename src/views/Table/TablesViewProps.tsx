@@ -17,6 +17,7 @@ export interface TablesViewProps {
     urlaubsgeld: number;
     profitSharing: number;
     christmasBonus: number;
+    oneTimePayment: number;
     salaryWithAllBonus: number;
     taxYear: number;
     solidarityTaxYear: number;

@@ -12,6 +12,7 @@ import { AdManager } from "../../services/Ads/AdManager";
 const HomeContainer: React.FC = () => {
   const { salaryWithBonus } = useSelector((state: RootState) => state.salary);
   const { isChildless } = useSelector((state: RootState) => state.tax);
+  const { selectedYear } = useSelector((state: RootState) => state.unionContract);
 
   Logger.info("salaryWithBonus: " + salaryWithBonus);
 
@@ -22,6 +23,7 @@ const HomeContainer: React.FC = () => {
   const [tZugB, setTZugB] = useState(0);
   const [urlaubsgeld, setUrlaubsgeld] = useState(0);
   const [profitSharing, setProfitSharing] = useState(0);
+  const [oneTimePayment, setOneTimePayment] = useState(0);
   const [salaryWithAllBonusYear, setSalaryWithAllBonusYear] = useState(0);
 
   const [salaryAfterAllTaxMonthly, setSalaryAfterAllTaxMonthly] = useState(0);
@@ -60,6 +62,7 @@ const HomeContainer: React.FC = () => {
     setTZugB(UnionContractCalculatorService.calculateTZugB());
     setUrlaubsgeld(UnionContractCalculatorService.calculateUrlaubsgeld());
     setProfitSharing(UnionContractCalculatorService.calculateProfitSharing());
+    setOneTimePayment(UnionContractCalculatorService.calculateEinmalzahlung());
     setSalaryWithAllBonusYear(
       UnionContractCalculatorService.calculateSalaryWithAllBonus()
     );
@@ -177,6 +180,8 @@ const HomeContainer: React.FC = () => {
         urlaubsgeld={urlaubsgeld}
         profitSharing={profitSharing}
         christmasBonus={christmasBonus}
+        oneTimePayment={oneTimePayment}
+        tZugBInFebruary={UnionContractCalculatorService.usesNewZusatzgeldRules(selectedYear)}
         taxYear={taxYear}
         solidarityTaxYear={solidarityTaxYear}
         churchTaxYear={churchTaxYear}

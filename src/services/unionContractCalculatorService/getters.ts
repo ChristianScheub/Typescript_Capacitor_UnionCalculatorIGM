@@ -53,8 +53,10 @@ export const getBasicWage = (): number => {
   const selectedRegion = state.unionContract.selectedRegion;
   if(!selectedRegion) return 0;
   if((!data[selectedRegion].basicWage)) return 0;
-  const salary = unionContractCalculatorService.getSalaryForEG(data[selectedRegion].basicWage)
+  const regionData = data[selectedRegion];
+  const basicWageGroup = regionData.basicWageByYear?.[state.unionContract.selectedYear] ?? regionData.basicWage;
+  const salary = unionContractCalculatorService.getSalaryForEG(basicWageGroup)
 
-  Logger.info("Basic Wage: " + data[selectedRegion].basicWage);
+  Logger.info("Basic Wage: " + basicWageGroup);
   return Number(salary.toFixed(2));
 };

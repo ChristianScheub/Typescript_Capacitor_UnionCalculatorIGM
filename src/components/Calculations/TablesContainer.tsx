@@ -21,6 +21,7 @@ const TablesContainer: React.FC = () => {
   const [tZugB, setTZugB] = useState(0);
   const [urlaubsgeld, setUrlaubsgeld] = useState(0);
   const [profitSharing, setProfitSharing] = useState(0);
+  const [oneTimePayment, setOneTimePayment] = useState(0);
   const [salaryWithAllBonusYear, setSalaryWithAllBonusYear] = useState(0);
 
   const [taxMonthly, setTaxMonthly] = useState(0);
@@ -49,6 +50,7 @@ const TablesContainer: React.FC = () => {
     setTZugB(UnionContractCalculatorService.calculateTZugB());
     setUrlaubsgeld(UnionContractCalculatorService.calculateUrlaubsgeld());
     setProfitSharing(UnionContractCalculatorService.calculateProfitSharing());
+    setOneTimePayment(UnionContractCalculatorService.calculateEinmalzahlung());
     setSalaryWithAllBonusYear(UnionContractCalculatorService.calculateSalaryWithAllBonus());
 
     if (salaryWithBonus !== null) {
@@ -118,6 +120,7 @@ const TablesContainer: React.FC = () => {
       urlaubsgeld={urlaubsgeld}
       profitSharing={profitSharing}
       christmasBonus={christmasBonus}
+      oneTimePayment={oneTimePayment}
       salaryWithAllBonus={salaryWithAllBonusYear}
       taxYear={taxYear}
       solidarityTaxYear={solidarityTaxYear}
