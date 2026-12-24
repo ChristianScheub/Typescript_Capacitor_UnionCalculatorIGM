@@ -1,14 +1,14 @@
 PODS:
-  - Capacitor (8.3.1):
+  - Capacitor (8.7.2):
     - CapacitorCordova
-  - CapacitorCommunityAdmob (8.0.0):
+  - CapacitorCommunityAdmob (8.3.0):
     - Capacitor
-    - Google-Mobile-Ads-SDK (~> 12.14)
+    - Google-Mobile-Ads-SDK (= 13.11.0)
     - GoogleUserMessagingPlatform (~> 3.1)
-  - CapacitorCordova (8.3.1)
-  - CapacitorStatusBar (8.0.2):
+  - CapacitorCordova (8.7.2)
+  - CapacitorStatusBar (8.0.5):
     - Capacitor
-  - Google-Mobile-Ads-SDK (12.14.0):
+  - Google-Mobile-Ads-SDK (13.11.0):
     - GoogleUserMessagingPlatform (>= 1.1)
   - GoogleUserMessagingPlatform (3.1.0)
 
@@ -34,13 +34,13 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/status-bar"
 
 SPEC CHECKSUMS:
-  Capacitor: 66895d1f43f02264d13e9eb1ea3fbc9c3e02224b
-  CapacitorCommunityAdmob: 9239319646c5bc41481068d8e79d4facc1b5b65e
-  CapacitorCordova: 9010447fe25e869705fcf525e5f490facde87608
-  CapacitorStatusBar: b692a4cf12b3fe3a7b7ece86da62106065d78fdc
-  Google-Mobile-Ads-SDK: 4534fd2dfcd3f705c5485a6633c5188d03d4eed2
+  Capacitor: 756f613756c20a647389107138cfcfa797224cb0
+  CapacitorCommunityAdmob: 86ffb243674c35ce0d08593db405f54f8c2f1f30
+  CapacitorCordova: 2fb63c8d99489b99c7ffd547d8ed2274a3ea47e1
+  CapacitorStatusBar: 111816ac592abad38ee462226c04f0956ff133f8
+  Google-Mobile-Ads-SDK: 09d0868abe43b9f851b7b340a245679f0eafc96c
   GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
 
-PODFILE CHECKSUM: be5be5ba3599badc7c42e06d851340fbba99c152
+PODFILE CHECKSUM: 391101d8c3d24b57258fd31c9e8d14cbea1bc9f8
 
 COCOAPODS: 1.16.2

@@ -95,7 +95,7 @@
     "path": "node_modules/@babel/types",
     "licenseFile": "node_modules/@babel/types/LICENSE"
   },
-  "@capacitor-community/admob@8.5.1": {
+  "@capacitor-community/admob@8.3.0": {
     "licenses": "MIT",
     "repository": "https://github.com/capacitor-community/admob",
     "publisher": "Masahiko Sakakibara",
@@ -419,14 +419,6 @@
     "path": "node_modules/@rdlabo/capacitor-docgen",
     "licenseFile": "node_modules/@rdlabo/capacitor-docgen/LICENSE"
   },
-  "@rdlabo/ionic-theme-utils@0.1.5": {
-    "licenses": "MIT",
-    "repository": "https://github.com/rdlabo-dev/ionic-theme-utils",
-    "publisher": "Masahiko Sakakibara",
-    "email": "sakakibara@rdlabo.jp",
-    "path": "node_modules/@rdlabo/ionic-theme-utils",
-    "licenseFile": "node_modules/@rdlabo/ionic-theme-utils/LICENSE"
-  },
   "@react-aria/ssr@3.10.0": {
     "licenses": "Apache-2.0",
     "repository": "https://github.com/adobe/react-spectrum",
@@ -603,7 +595,7 @@
     "licenseFile": "node_modules/@typescript/typescript-darwin-arm64/LICENSE",
     "noticeFile": "node_modules/@typescript/typescript-darwin-arm64/NOTICE.txt"
   },
-  "@webview-native-ui/engine@1.3.0": {
+  "@webview-native-ui/engine@1.0.0": {
     "licenses": "MIT",
     "repository": "https://github.com/webview-native-ui/engine",
     "path": "node_modules/@webview-native-ui/engine",
@@ -1782,7 +1774,7 @@
     "path": "node_modules/tar",
     "licenseFile": "node_modules/tar/LICENSE.md"
   },
-  "tariftabelle@1.3.5": {
+  "tariftabelle@1.4.0": {
     "licenses": "UNLICENSED",
     "private": true,
     "path": ".",
