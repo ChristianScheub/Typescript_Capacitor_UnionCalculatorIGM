@@ -48,15 +48,26 @@ export const getSalaryForEG = (salaryGroup: string): number => {
   return unionContractCalculatorService.calculateSalaryForGroup(selectedRegion, selectedYear, salaryGroup);
 };
 
-export const getBasicWage = (): number => {
+export const getBasicWage = (tableYear?: string): number => {
   const state = store.getState();
   const selectedRegion = state.unionContract.selectedRegion;
   if(!selectedRegion) return 0;
   if((!data[selectedRegion].basicWage)) return 0;
   const regionData = data[selectedRegion];
-  const basicWageGroup = regionData.basicWageByYear?.[state.unionContract.selectedYear] ?? regionData.basicWage;
-  const salary = unionContractCalculatorService.getSalaryForEG(basicWageGroup)
+  const year = tableYear ?? state.unionContract.selectedYear;
+  const basicWageGroup = regionData.basicWageByYear?.[year] ?? regionData.basicWage;
+  const salary = unionContractCalculatorService.calculateSalaryForGroup(selectedRegion, year, basicWageGroup)
 
   Logger.info("Basic Wage: " + basicWageGroup);
   return Number(salary.toFixed(2));
+};
+
+export const getPublishedTZugB = (): number | undefined => {
+  const { selectedRegion, selectedYear } = store.getState().unionContract;
+  return data[selectedRegion]?.tZugBByYear?.[selectedYear];
+};
+
+export const hasTableForSelectedYear = (): boolean => {
+  const { selectedRegion, selectedYear } = store.getState().unionContract;
+  return Boolean(data[selectedRegion]?.years?.[selectedYear]);
 };

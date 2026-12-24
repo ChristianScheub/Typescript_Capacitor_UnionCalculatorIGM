@@ -39,6 +39,7 @@ export const HelpTextBonusContainer: React.FC<HelpTextBonusContainerProps> = ({ 
                 <li>T-Zug A Prozentsatz: 27,5%</li>
                 <li>T-Zug B Prozentsatz: 26,5% ab dem Tabellenjahr 2026 (davor 18,5%)</li>
                 <li>Ab dem Tabellenjahr 2026 wird T-Zug B im Februar und das Transformationsgeld im Juli dargestellt.</li>
+                <li>T-Zug B ab dem Tabellenjahr 2026: Grundlage ist das im Februar gültige Eckentgelt, also die Tabelle des Vorjahres (für 2026 die von der IG Metall veröffentlichten Beträge). Teilzeit-Beschäftigte erhalten ihn anteilig, Auszubildende 26,5% ihrer Ausbildungsvergütung.</li>
             </ul>
 
             <h3>5. Urlaubsgeld</h3>
@@ -48,11 +49,11 @@ export const HelpTextBonusContainer: React.FC<HelpTextBonusContainerProps> = ({ 
                 <li>Beispiel: Bei einem Gehalt von 3.000 EUR ergibt sich ein Urlaubsgeld von 2.070 EUR.</li>
             </ul>
 
-            <h3>Einmalzahlung 2027</h3>
+            <h3>6. Einmalzahlung 2027</h3>
             <p>Der Tarifabschluss vom November 2026 sieht für März 2027 eine Einmalzahlung von mindestens 150 EUR vor (bei Teilzeit anteilig). Je nach Nettoumsatzrendite des Unternehmens sind es 300 oder 450 EUR. Die App rechnet mit dem Mindestbetrag.</p>
 
-            <h3>6. Gesamte Sonderzahlungen</h3>
-            <p>Das Jahresgehalt mit allen Sonderzahlungen wird durch Addition des Grundgehalts, des Leistungsentgelds sowie der oben genannten Sonderzahlungen berechnet. Diese werden dann auf das Jahr verteilt:</p>
+            <h3>7. Gesamte Sonderzahlungen</h3>
+            <p>Das Jahresgehalt mit allen Sonderzahlungen wird durch Addition des Grundgehalts, des Leistungsentgelds sowie der oben genannten Sonderzahlungen berechnet. Diese werden dann auf das Jahr verteilt. Der Jahreswert rechnet zwölf Monate mit der gewählten Tabelle, auch wenn diese erst ab April oder Mai gilt.</p>
             <ul>
                 <li>Beispiel: Bei einem Gehalt von 3.000 EUR und allen Sonderzahlungen kann das Gesamtjahresgehalt signifikant ansteigen.</li>
             </ul>

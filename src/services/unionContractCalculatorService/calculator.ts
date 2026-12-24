@@ -7,12 +7,14 @@ import {
   neueZusatzgeldRegelnAbJahr,
   einmalzahlungMindestbetrag,
   tarifWochenstunden,
+  auszubildendePraefix,
   transformationsGeldProzent,
   urlaubsgeldProzent
 } from "./unionContractConfig";
 import unionContractCalculatorService from ".";
 import { UnionContractData } from "./types/UnionContractData";
 import tarifdaten from "./tarifdaten.json";
+import { getPublishedTZugB, hasTableForSelectedYear } from "./getters";
 import { calculateHourlyWage } from "../helper/hourlyWageCalculator";
 
 const data: UnionContractData = tarifdaten as UnionContractData;
@@ -117,11 +119,29 @@ export const calculateProfitSharing = (): number => {
 export const usesNewZusatzgeldRules = (year: string): boolean =>
   Number(year) >= neueZusatzgeldRegelnAbJahr;
 
+// Share of the full time amount for part time employees; longer hours do not raise it
+const partTimeFactor = (): number => {
+  const hours = store.getState().unionContract.workingHours ?? 0;
+  return Math.min(hours, tarifWochenstunden) / tarifWochenstunden;
+};
+
 export const calculateTZugB = (): number => {
-  const salary = unionContractCalculatorService.getBasicWage();
-  const year = store.getState().unionContract.selectedYear;
-  const percentage = usesNewZusatzgeldRules(year) ? tZugBProzentAb2026 : tZugBProzent;
-  return calculateBonus(percentage.toString(), salary);
+  const { selectedRegion, selectedYear, selectedSalaryGroup } = store.getState().unionContract;
+
+  if (!usesNewZusatzgeldRules(selectedYear)) {
+    return calculateBonus(tZugBProzent.toString(), unionContractCalculatorService.getBasicWage());
+  }
+  if (!hasTableForSelectedYear()) return 0;
+
+  // Paid in February, so it is based on the pay of the previous table year.
+  // Apprentices get the percentage of their own pay instead of the Eckentgelt.
+  const previousYear = String(Number(selectedYear) - 1);
+  const percentage = tZugBProzentAb2026.toString();
+  const fullTime = selectedSalaryGroup?.startsWith(auszubildendePraefix)
+    ? calculateBonus(percentage, unionContractCalculatorService.calculateSalaryForGroup(selectedRegion, previousYear, selectedSalaryGroup))
+    : getPublishedTZugB() ?? calculateBonus(percentage, unionContractCalculatorService.getBasicWage(previousYear));
+
+  return Number((fullTime * partTimeFactor()).toFixed(2));
 };
 
 export const calculateEinmalzahlung = (): number => {
@@ -129,8 +149,7 @@ export const calculateEinmalzahlung = (): number => {
   const amount = einmalzahlungMindestbetrag[state.unionContract.selectedYear];
   if (!amount || !state.salary.salary) return 0;
 
-  const hours = Math.min(state.unionContract.workingHours ?? 0, tarifWochenstunden);
-  return Number((amount * hours / tarifWochenstunden).toFixed(2));
+  return Number((amount * partTimeFactor()).toFixed(2));
 };
 
 export const calculateUrlaubsgeld = (): number => {

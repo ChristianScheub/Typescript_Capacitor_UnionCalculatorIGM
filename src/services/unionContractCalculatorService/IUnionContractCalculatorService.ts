@@ -4,7 +4,7 @@ export interface IUnionContractCalculatorService {
   getEntgeltgruppenForRegionAndYear: () => string[];
   getSalary: () => number;
   getSalaryForEG: (salaryGroup: string) => number;
-  getBasicWage: () => number;
+  getBasicWage: (tableYear?: string) => number;
   calculateSalaryWithBonus: () => number;
   calculateBonus: (bonusPercentage: string|number, salary: number) => number;
   caclulateChristmasBonus: () => number;

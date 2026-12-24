@@ -5,6 +5,7 @@ export const urlaubsgeldProzent = 69;
 
 // T-ZUG B is a percentage of the regional Eckentgelt. The agreement of November 2024
 // raised it from 18.5 % to 26.5 % from 2026 on; the agreement of November 2026 keeps it.
+// From 2026 on: pro rata for part time, apprentices get the percentage of their own pay.
 export const tZugBProzent = 18.5;
 export const tZugBProzentAb2026 = 26.5;
 
@@ -17,3 +18,4 @@ export const neueZusatzgeldRegelnAbJahr = 2026;
 // depending on the net return on sales of the company, which the app does not know).
 export const einmalzahlungMindestbetrag: Record<string, number> = { "2027": 150 };
 export const tarifWochenstunden = 35;
+export const auszubildendePraefix = "Ausbildung";
